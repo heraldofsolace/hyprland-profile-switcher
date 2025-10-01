@@ -73,7 +73,7 @@ To use this with Nix, you must be using flakes, and the Hyprland home manager mo
 Add the flake to your inputs:
 
 ```nix
-inputs.hyprland-workflow-switcher.url = "github:heraldofsolace/hyprland-profile-switcher";
+inputs.hyprland-profile-switcher.url = "github:heraldofsolace/hyprland-profile-switcher";
 ```
 
 Import the module in your Home Manager configuration:
