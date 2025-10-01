@@ -6,20 +6,6 @@ hyprConfDir="$confDir/hypr"
 profiles_dir="$hyprConfDir/profiles"
 profile_conf_path="$hyprConfDir/profile.conf"
 
-if [ ! -d "$profiles_dir" ]; then
-  notify-send -i "preferences-desktop-display" "Error" "profiles directory does not exist at $profiles_dir"
-  exit 1
-fi
-
-if [ ! -f "$profiles_dir/default.conf" ]; then
-  notify-send -i "preferences-desktop-display" "Error" "Default profile does not exist"
-  exit 1
-fi
-
-if [ ! -f "$profile_conf_path" ]; then
-  set_profile "default"
-fi
-
 get_hypr_variable() {
   local var_name="$1"
   local config_file="$2"
@@ -94,6 +80,21 @@ Options:
         
 HELP
 }
+
+if [ ! -d "$profiles_dir" ]; then
+  notify-send -i "preferences-desktop-display" "Error" "profiles directory does not exist at $profiles_dir"
+  exit 1
+fi
+
+if [ ! -f "$profiles_dir/default.conf" ]; then
+  notify-send -i "preferences-desktop-display" "Error" "Default profile does not exist"
+  exit 1
+fi
+
+if [ ! -f "$profile_conf_path" ]; then
+  set_profile "default"
+fi
+
 
 if ! VALID_ARGS=$(getopt -o s:gt:r --long select:,get-current,set:,reset -- "$@"); then
     exit 1;

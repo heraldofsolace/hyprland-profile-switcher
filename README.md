@@ -88,9 +88,9 @@ imports = [
 ### Enable the options
 
 ```nix
-wayland.windowManager.hyprland.hyprland-workflow-switcher = {
+wayland.windowManager.hyprland.hyprland-profiles-switcher = {
   enable = true;
-  workflows = [
+  profiles = [
     {
       name = "default";
       settings = {
@@ -113,8 +113,8 @@ wayland.windowManager.hyprland.hyprland-workflow-switcher = {
 
 **Note:**
 
-- There must be one workflow named `default`.
-- All workflow names must be unique.
+- There must be one profile named `default`.
+- All profile names must be unique.
 - Any option set in `wayland.windowManager.hyprland.settings` will overwrite the same option set in the current profile. For example, if you have animations enabled in `wayland.windowManager.hyprland.settings`, and animations disabled in `gaming.conf`, the value in the `wayland.windowManager.hyprland.settings` will take priority. So it's recommended to define the options that you change in their respective profiles, and the unchanged options in `wayland.windowManager.hyprland.settings`.
 
 ### Usage
