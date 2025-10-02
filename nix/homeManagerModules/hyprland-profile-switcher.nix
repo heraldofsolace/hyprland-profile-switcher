@@ -84,7 +84,7 @@ in
               name = "hypr/profiles/" + profile.name + ".conf";
               value = {
                 text = lib.hm.generators.toHyprconf {
-                  attrs = profile.settings // {"$profile_NAME" = profile.name;};
+                  attrs = profile.settings // {"$PROFILE_NAME" = profile.name;};
                 };
               };
             }
