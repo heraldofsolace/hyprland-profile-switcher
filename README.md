@@ -37,7 +37,7 @@ In each profile, you can put whatever Hyprland settings you may want, but you mu
 For example, you might have in `profiles/default.conf`:
 
 ```
-$WORKFLOW_NAME=default
+$PROFILE_NAME=default
 animations {
     enabled=true
 }
@@ -46,7 +46,7 @@ animations {
 And in `profiles/gaming.conf`:
 
 ```
-$WORKFLOW_NAME=gaming
+$PROFILE_NAME=gaming
 animations {
     enabled=false
 }
@@ -119,6 +119,8 @@ wayland.windowManager.hyprland.hyprland-profiles-switcher = {
 
 ### Usage
 
+The first time you load Hyprland after installing `hyprland-profile-switcher`, you might get an error. This is expected, since the profile symlink does not exist yet (see the [How It Works](#how-it-works) section). Simply use the script to choose a profile, reload Hyprland and the error should go away.
+
 Use the `hyprland-profile-switcher` shell application to switch profiles:
 
 - `hyprland-profile-switcher --select <command>`: Select a profile using a menu command (e.g., `wofi`, `rofi`, or `walker`)
@@ -133,3 +135,4 @@ You can add a binding to perform the switching with a keypress.
 - Each profile is written to `$XDG_CONFIG_HOME/hypr/profile/<name>.conf`.
 - The current profile is symlinked as `$XDG_CONFIG_HOME/hypr/profile.conf`.
 - This file is sourced by Hyprland.
+- Hyprland should automatically reload itself when the profile changes. If it doesn't please reload it manually.

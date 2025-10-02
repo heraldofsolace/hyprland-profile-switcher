@@ -49,7 +49,7 @@ fn_get_current() {
     printf "+++"
   fi
 
-  current_profile=$(get_hypr_variable "profile_NAME" "${hyprConfDir}/profile.conf")
+  current_profile=$(get_hypr_variable "PROFILE_NAME" "${hyprConfDir}/profile.conf")
   printf "%s\n" "$current_profile"
 }
 
